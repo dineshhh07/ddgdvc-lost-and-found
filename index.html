@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDGDVC Lost &amp; Found | Dwaraka Doss Goverdhan Doss Vaishnav College</title>
+    <meta name="description"
+        content="Official Campus Lost &amp; Found portal for Dwaraka Doss Goverdhan Doss Vaishnav College (DDGDVC), Chennai. Report or browse lost and found belongings on campus.">
+    <meta name="theme-color" content="#3dc690">
+    <link rel="canonical" href="https://lostandfound.dgvaishnavcollege.edu.in/">
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DDGDVC Lost &amp; Found">
+    <meta property="og:title" content="DDGDVC Lost &amp; Found | DG Vaishnav College, Chennai">
+    <meta property="og:description"
+        content="Report lost items or help return found belongings across the DDGDVC campus in Chennai.">
+    <meta property="og:image" content="/logo.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="DDGDVC Lost &amp; Found | DG Vaishnav College">
+    <meta name="twitter:description"
+        content="Open campus Lost &amp; Found portal for Dwaraka Doss Goverdhan Doss Vaishnav College, Chennai.">
+    <meta name="twitter:image" content="/logo.png">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div id="app" class="app-shell">
+        <header class="navbar">
+            <div class="container navbar-inner">
+                <a href="#/" class="logo" aria-label="DDGDVC Lost &amp; Found Home">
+                    <img src="/logo.png" alt="Dwaraka Doss Goverdhan Doss Vaishnav College Logo"
+                        class="college-logo-img" id="college-logo-img" width="60" height="55">
+                    <span class="logo-fallback" id="logo-fallback" hidden aria-hidden="true">DG</span>
+                    <div class="logo-text">
+                        <span class="college-name">Dwaraka Doss Goverdhan Doss Vaishnav College</span>
+                        <span class="app-name">Campus Lost &amp; Found</span>
+                    </div>
+                </a>
+
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false"
+                    aria-controls="primary-nav" aria-label="Open navigation menu">
+                    <span class="menu-toggle-icon" id="menu-toggle-icon" aria-hidden="true"></span>
+                </button>
+
+                <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+                    <a href="#/" data-nav="home" class="active">Home</a>
+                    <a href="#/browse" data-nav="browse">Browse</a>
+                    <a href="#/how-it-works" data-nav="how-it-works">How it works</a>
+                    <a href="#/contact" data-nav="contact">Contact</a>
+                    <button type="button" id="report-btn" class="btn btn-primary nav-report-btn">
+                        Report an Item
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="container main-content" tabindex="-1">
+            <!-- Public Portal View -->
+            <div id="portal-view">
+                <section class="hero" aria-labelledby="hero-heading">
+                    <div class="hero-content">
+                        <p class="hero-kicker">Arumbakkam, Chennai &bull; Open Campus Noticeboard</p>
+                        <h1 id="hero-heading">Campus <span class="gradient-text">Lost &amp; Found</span></h1>
+                        <p class="hero-subtitle">The fastest way to report missing belongings or reunite found items with
+                            students and staff at DDGDVC.</p>
+
+                        <form id="hero-search-form" class="search-panel" role="search">
+                            <div class="hero-type-toggle" role="radiogroup" aria-label="Filter search by item type">
+                                <button type="button" class="type-pill active" data-hero-type="" role="radio"
+                                    aria-checked="true">All</button>
+                                <button type="button" class="type-pill" data-hero-type="lost" role="radio"
+                                    aria-checked="false">Lost</button>
+                                <button type="button" class="type-pill" data-hero-type="found" role="radio"
+                                    aria-checked="false">Found</button>
+                            </div>
+                            <div class="search-bar">
+                                <span class="search-icon" id="hero-search-icon" aria-hidden="true"></span>
+                                <label for="global-search" class="sr-only">Search lost or found items</label>
+                                <input type="search" id="global-search" name="search" maxlength="100"
+                                    placeholder="Search by item, location, or description (e.g. 'ID card', 'Library')">
+                                <button type="submit" class="btn btn-primary">Search</button>
+                            </div>
+                        </form>
+
+                        <div class="hero-ctas">
+                            <button type="button" id="cta-lost" class="btn btn-secondary">I lost something</button>
+                            <button type="button" id="cta-found" class="btn btn-primary">I found something</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Stats Strip -->
+                <section class="stats-strip" aria-label="Live campus lost and found statistics">
+                    <article class="stat-card">
+                        <span class="stat-value" id="stat-reported">--</span>
+                        <span class="stat-label">Items Reported</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-value stat-value-accent" id="stat-resolved">--</span>
+                        <span class="stat-label">Reunited</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-value" id="stat-open">--</span>
+                        <span class="stat-label">Currently Open</span>
+                        <span class="stat-sub" id="stat-breakdown"></span>
+                    </article>
+                </section>
+
+                <!-- Browse Section -->
+                <section id="browse-section" class="browse-section" aria-labelledby="browse-heading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="browse-heading">Browse Campus Items</h2>
+                            <p class="results-status" id="results-status" aria-live="polite">Loading items...</p>
+                        </div>
+                        <div class="browse-controls">
+                            <div class="browse-type-tabs" role="tablist" aria-label="Item type tabs">
+                                <button type="button" class="tab-chip active" role="tab" aria-selected="true"
+                                    data-browse-type="">All</button>
+                                <button type="button" class="tab-chip" role="tab" aria-selected="false"
+                                    data-browse-type="lost">Lost</button>
+                                <button type="button" class="tab-chip" role="tab" aria-selected="false"
+                                    data-browse-type="found">Found</button>
+                            </div>
+                            <div class="sort-control">
+                                <label for="sort-select" class="sr-only">Sort items</label>
+                                <select id="sort-select" name="sort">
+                                    <option value="newest">Newest posted</option>
+                                    <option value="oldest">Oldest posted</option>
+                                    <option value="date_desc">Item date (recent)</option>
+                                    <option value="date_asc">Item date (oldest)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filters" role="group" aria-label="Filter by category">
+                        <button type="button" class="filter-chip active" data-category="">All</button>
+                        <button type="button" class="filter-chip" data-category="electronics">Electronics</button>
+                        <button type="button" class="filter-chip" data-category="documents">Documents</button>
+                        <button type="button" class="filter-chip" data-category="keys">Keys</button>
+                        <button type="button" class="filter-chip" data-category="clothing">Clothing</button>
+                        <button type="button" class="filter-chip" data-category="bags">Bags</button>
+                        <button type="button" class="filter-chip" data-category="id-cards">ID Cards</button>
+                        <button type="button" class="filter-chip" data-category="others">Others</button>
+                    </div>
+
+                    <div class="items-grid" id="items-container" aria-busy="false"></div>
+
+                    <div id="pagination-controls" class="pagination-controls"></div>
+                </section>
+
+                <!-- How It Works -->
+                <section id="how-it-works-section" class="info-section" aria-labelledby="how-heading">
+                    <div class="section-intro">
+                        <h2 id="how-heading">How It Works</h2>
+                        <p>No login required. Three simple steps to get lost property back to its owner.</p>
+                    </div>
+                    <div class="steps-grid">
+                        <article class="step-card">
+                            <span class="step-number" aria-hidden="true">1</span>
+                            <h3>Report</h3>
+                            <p>Post what you lost or found with the campus location, date, and an optional photo. Save
+                                your one-time manage link.</p>
+                        </article>
+                        <article class="step-card">
+                            <span class="step-number" aria-hidden="true">2</span>
+                            <h3>Match</h3>
+                            <p>Search and filter active listings by category or block. Open any item card to verify
+                                details before reaching out.</p>
+                        </article>
+                        <article class="step-card">
+                            <span class="step-number" aria-hidden="true">3</span>
+                            <h3>Reunite</h3>
+                            <p>Reveal contact details safely, meet in a public campus area, and mark the post as
+                                returned using your manage link.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Guidance & Campus Contact -->
+                <section id="contact-section" class="guidance-box" aria-labelledby="guidance-heading">
+                    <div class="guidance-content">
+                        <div class="guidance-badge">Campus Desk Guidance</div>
+                        <h2 id="guidance-heading">Found something valuable? Please hand it to the Security Office / Admin
+                            Office.</h2>
+                        <p>High-value items such as laptops, mobile phones, wallets, ID cards, and house/vehicle keys
+                            should be deposited directly with campus security for safekeeping, in addition to posting a
+                            Found notice here.</p>
+                    </div>
+                    <div class="guidance-details" id="campus-desk-details"></div>
+                </section>
+
+                <!-- Privacy & Terms -->
+                <section id="privacy-terms" class="legal-section" aria-labelledby="legal-heading">
+                    <h2 id="legal-heading" class="sr-only">Privacy, Safety, and Terms</h2>
+                    <div class="legal-grid">
+                        <article class="legal-card">
+                            <h3>Privacy &amp; Safety Notice</h3>
+                            <ul>
+                                <li>Do not share sensitive numbers (Aadhaar, full roll/register numbers, bank card
+                                    details, or home addresses).</li>
+                                <li>Contact information stays hidden until a visitor clicks &ldquo;Show contact&rdquo;
+                                    and is rate-limited against scraping.</li>
+                                <li>Uploaded photos have EXIF/GPS camera metadata stripped automatically.</li>
+                                <li>Always meet in a busy campus area during college hours when returning items.</li>
+                            </ul>
+                        </article>
+                        <article class="legal-card">
+                            <h3>Terms &amp; Disclaimer</h3>
+                            <ul>
+                                <li>This portal is an open campus noticeboard for DDGDVC students, faculty, and staff.
+                                </li>
+                                <li>The college is not liable for the accuracy of user-submitted listings or private
+                                    exchanges.</li>
+                                <li>Posts older than 90 days are automatically archived, and spam or inappropriate posts
+                                    may be removed.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Manage Item View (/#/manage/:id?token=...) -->
+            <section id="manage-view" class="manage-view" hidden aria-labelledby="manage-heading">
+                <div class="manage-card" id="manage-card">
+                    <a href="#/browse" class="back-link">&larr; Back to Browse</a>
+                    <h1 id="manage-heading">Manage Your Post</h1>
+                    <div id="manage-content"></div>
+                </div>
+            </section>
+
+            <!-- Hidden Admin Moderation View (/admin or /#/admin) -->
+            <section id="admin-view" class="admin-view" hidden aria-labelledby="admin-heading">
+                <div class="admin-header">
+                    <div>
+                        <a href="#/" class="back-link">&larr; Back to Portal</a>
+                        <h1 id="admin-heading">Moderation Console</h1>
+                    </div>
+                    <button type="button" id="admin-logout-btn" class="btn btn-secondary btn-small" hidden>Lock
+                        Console</button>
+                </div>
+
+                <form id="admin-auth-form" class="admin-auth-card">
+                    <div class="form-group">
+                        <label for="admin-key-input">Admin Moderation Key</label>
+                        <input type="password" id="admin-key-input" required autocomplete="off"
+                            placeholder="Enter configured ADMIN_KEY">
+                    </div>
+                    <p class="field-error" id="admin-auth-error" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary">Unlock Moderation List</button>
+                </form>
+
+                <div id="admin-panel" hidden>
+                    <p class="results-status" id="admin-status" aria-live="polite"></p>
+                    <div id="admin-items-list" class="admin-items-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Detail Modal -->
+        <div class="modal-overlay" id="detail-modal" hidden>
+            <div class="modal modal-detail" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+                <div class="modal-header">
+                    <h2 id="detail-modal-title">Item Details</h2>
+                    <button type="button" class="close-modal" id="close-detail-btn"
+                        aria-label="Close item details dialog"></button>
+                </div>
+                <div class="modal-body" id="detail-modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Report Modal -->
+        <div class="modal-overlay" id="report-modal" hidden>
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+                <div class="modal-header">
+                    <h2 id="report-modal-title">Report an Item</h2>
+                    <button type="button" class="close-modal" id="close-report-btn"
+                        aria-label="Close report item dialog"></button>
+                </div>
+
+                <form id="report-form" class="modal-form" novalidate>
+                    <!-- Anti-bot honeypot & timing -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="hp-website">Website</label>
+                        <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-label" id="post-type-label">Post Type</span>
+                        <div class="toggle-group" role="radiogroup" aria-labelledby="post-type-label">
+                            <input type="radio" id="type-lost" name="type" value="lost" checked>
+                            <label for="type-lost">Lost</label>
+                            <input type="radio" id="type-found" name="type" value="found">
+                            <label for="type-found">Found</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="item-title">Item Name <span class="req">*</span></label>
+                            <span class="char-count" id="title-count">0/80</span>
+                        </div>
+                        <input type="text" id="item-title" name="title" required maxlength="80"
+                            placeholder="e.g. Black Casio Calculator, College ID Card">
+                        <p class="field-error" id="error-title" hidden></p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-category">Category <span class="req">*</span></label>
+                            <select id="item-category" name="category" required>
+                                <option value="electronics">Electronics</option>
+                                <option value="documents">Documents</option>
+                                <option value="keys">Keys</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="bags">Bags</option>
+                                <option value="id-cards">ID Cards</option>
+                                <option value="others">Others</option>
+                            </select>
+                            <p class="field-error" id="error-category" hidden></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="item-date">Date <span class="req">*</span></label>
+                            <input type="date" id="item-date" name="date" required>
+                            <p class="field-error" id="error-date" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="item-location">Campus Location <span class="req">*</span></label>
+                            <span class="char-count" id="location-count">0/120</span>
+                        </div>
+                        <input type="text" id="item-location" name="location" required maxlength="120"
+                            placeholder="e.g. Central Library 2nd Floor, Canteen, Block D">
+                        <p class="field-error" id="error-location" hidden></p>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="item-desc">Description</label>
+                            <span class="char-count" id="desc-count">0/1000</span>
+                        </div>
+                        <textarea id="item-desc" name="description" rows="3" maxlength="1000"
+                            placeholder="Color, distinguishing marks, or where you left it. Do not share Aadhaar or sensitive ID numbers."></textarea>
+                        <p class="field-error" id="error-description" hidden></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-contact">Contact Info <span class="req">*</span></label>
+                        <input type="text" id="item-contact" name="contact" required maxlength="120"
+                            placeholder="10-digit Indian mobile or email address">
+                        <p class="field-hint">Hidden behind &ldquo;Show contact&rdquo; to protect your privacy.</p>
+                        <p class="field-error" id="error-contact" hidden></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-image">Photo (Optional, JPEG/PNG/WebP, max 3 MB)</label>
+                        <div class="dropzone" id="image-dropzone">
+                            <input type="file" id="item-image" name="image"
+                                accept="image/jpeg,image/png,image/webp" class="dropzone-input">
+                            <div class="dropzone-prompt" id="dropzone-prompt">
+                                <span class="dropzone-title">Drag &amp; drop a photo here, or click to browse</span>
+                                <span class="dropzone-sub">EXIF/GPS metadata is stripped automatically</span>
+                            </div>
+                            <div class="image-preview-wrap" id="image-preview-wrap" hidden>
+                                <img id="image-preview" alt="Selected item photo preview">
+                                <button type="button" class="btn btn-secondary btn-small"
+                                    id="remove-image-btn">Remove photo</button>
+                            </div>
+                        </div>
+                        <p class="field-error" id="error-image" hidden></p>
+                    </div>
+
+                    <div class="form-status" id="report-form-status" role="alert" aria-live="assertive" hidden></div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="report-submit-btn">
+                        Post Report
+                    </button>
+                </form>
+
+                <div id="report-success" class="report-success" hidden></div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="container footer-content">
+                <div class="footer-brand">
+                    <p>&copy; 2026 Dwaraka Doss Goverdhan Doss Vaishnav College, Chennai</p>
+                </div>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="#/">Home</a>
+                    <a href="#/browse">Browse</a>
+                    <a href="#/how-it-works">How it works</a>
+                    <a href="#/contact">Campus Desk</a>
+                    <a href="#privacy-terms">Privacy &amp; Terms</a>
+                </nav>
+                <div class="socials" id="footer-socials" hidden></div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
