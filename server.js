@@ -27,12 +27,17 @@ const UPLOAD_DIR = path.resolve(
 );
 const DIST_DIR = path.join(__dirname, 'dist');
 const ADMIN_KEY = (process.env.ADMIN_KEY || '').trim();
-const ALLOWED_ORIGINS = (
-  process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://localhost:5000'
-)
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
+const ALLOWED_ORIGINS = [
+  ...(
+    process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://localhost:5000'
+  )
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+  ...(process.env.RENDER_EXTERNAL_URL
+    ? [process.env.RENDER_EXTERNAL_URL.trim().replace(/\/+$/, '')]
+    : []),
+];
 
 function parseTrustProxy(value) {
   if (!value || value === 'false') return false;

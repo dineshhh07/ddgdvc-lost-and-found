@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ddgdvc-lost-and-found
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_PATH
+        value: ./data/lost-and-found.db
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: ADMIN_KEY
+        generateValue: true
